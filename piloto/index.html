@@ -28,19 +28,21 @@
   <div class="sello">JUDIX · Juicio 03 · Piloto</div>
   <h1>Reconocimiento judicial inmersivo</h1>
   <p class="sub">Supermercados La Canasta, pasillo 7 · Expediente 26-003390-0000-CI · Andrea Céspedes Mora contra Supermercados La Canasta S.A.</p>
-  <a class="boton" href="../reconocimiento/supermercado.html">Entrar al reconocimiento</a>
-  <a class="boton sec" href="../reconocimiento/supermercado.html?calidad=baja">Entrar en calidad baja (teléfonos modestos)</a>
+  <a class="boton" href="../reconocimiento/supermercado.html">Practicar el reconocimiento</a>
+  <a class="boton sec" href="../reconocimiento/supermercado.html?calidad=baja">Calidad baja (teléfonos modestos)</a>
+  <a class="boton sec" href="juego.html">Jugar el Juicio 03 completo (copia de prueba)</a>
 
   <div class="caja estado">
     <h2>Estado del piloto</h2>
-    <p>Está disponible el <b>escenario completo</b>: llegada del despacho en vehículo, saludo de la técnica judicial y de las partes, recorrido libre en primera persona por el supermercado, la bodega y la calle, sonido espacial y las herramientas de la diligencia (cinta métrica, cámara, linterna, plano y libreta).</p>
-    <p>La <b>parte jurídica</b> (apertura, verificación de asistentes, delimitación del objeto, observaciones de las partes, examen de la testigo en el sitio, incidencia de la bodega cerrada y constancia final con calificación) se programará según el <a href="https://github.com/DanielWoc/judix/blob/main/piloto/guion-juridico-p03.md">guion jurídico</a> (borrador) que apruebe el autor. El juego principal no se ha modificado.</p>
+    <p>El reconocimiento está completo y se juega de principio a fin: llegada del despacho en vehículo, saludo, apertura y forma de documentar la diligencia, delimitación del objeto, solicitud de que concurra la testigo, recorrido libre en primera persona (supermercado, bodega y calle) con cinta métrica, cámara, linterna, plano y libreta, observaciones de las partes, examen de la testigo en el sitio, manifestación impertinente, incidencia de la bodega cerrada, sugerencias de LexAi (que puede equivocarse) y constancia final <b>Percibido / Inferido / Alegado / No consignar</b>, con calificación de 11 puntos.</p>
+    <p>La parte jurídica sigue literalmente el <a href="https://github.com/DanielWoc/judix/blob/main/piloto/guion-juridico-p03.md">guion jurídico aprobado por el autor</a>. Cada hecho solo puede consignarse como percibido si se examinó con la acción idónea: mirar el piso con la linterna o examinarlo, medir con la cinta hasta las señales, mirar el fondo del pasillo desde las cajas, recorrer el pasillo y entrar a la bodega.</p>
+    <p><b>Copia de prueba del juego</b> (<code>piloto/juego.html</code>): es el juego completo con un solo cambio de fondo. En el Juicio 03, el paso del reconocimiento abre este escenario; su resultado se suma a la categoría «Dirección y práctica de la prueba», la constancia puede consultarse durante el resto de la audiencia (botón «Constancia») y la sentencia recuerda lo constatado. Usa un historial propio y conserva la opción del reconocimiento clásico. El juego publicado no se ha modificado.</p>
   </div>
 
   <div class="caja">
     <h2>Controles</h2>
     <ul>
-      <li><b>Computadora:</b> haga clic sobre la escena para controlar la vista. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> para caminar, <kbd>Shift</kbd> para apresurar el paso, ratón para mirar, <kbd>E</kbd> o clic para examinar. Herramientas: <kbd>1</kbd> cinta, <kbd>2</kbd> cámara, <kbd>3</kbd> linterna, <kbd>4</kbd> plano, <kbd>5</kbd> libreta. <kbd>Esc</kbd> libera el ratón.</li>
+      <li><b>Computadora:</b> haga clic sobre la escena para controlar la vista. Cuando haya terminado de examinar, use «Cerrar la diligencia». <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> para caminar, <kbd>Shift</kbd> para apresurar el paso, ratón para mirar, <kbd>E</kbd> o clic para examinar. Herramientas: <kbd>1</kbd> cinta, <kbd>2</kbd> cámara, <kbd>3</kbd> linterna, <kbd>4</kbd> plano, <kbd>5</kbd> libreta. <kbd>Esc</kbd> libera el ratón.</li>
       <li><b>Teléfono o tableta:</b> palanca de movimiento en la mitad izquierda, deslizar en la mitad derecha para mirar, toque breve para examinar.</li>
       <li><b>Realidad virtual (opcional):</b> si el navegador del visor admite WebXR, aparece el botón «Realidad virtual» en la pantalla de inicio.</li>
       <li>Para medir el rendimiento, agregue <code>?fps=1</code> a la dirección; la calidad se puede fijar con <code>?calidad=alta</code>, <code>media</code> o <code>baja</code>.</li>

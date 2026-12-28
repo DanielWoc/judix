@@ -154,10 +154,11 @@ export const paraVoz = t => t.replace(/₡\s?([\d.]+)/g, (_, n) => Number(n.repl
   .replace(/Licda\./g, "licenciada").replace(/Lic\./g, "licenciado").replace(/[«»]/g, "").replace(/arts?\.\s?/g, m => m.startsWith("arts") ? "artículos " : "artículo ")
   .replace(/LexAi/g, "Léxai").replace(/\bCPC\b/g, "Código Procesal Civil").replace(/(\d),(\d)/g, "$1 coma $2");
 /** Dice un texto con la voz del perfil (g: "m" | "f", p: tono, r: velocidad, i: variante). Si se da `desde` (Personaje), el volumen depende de la distancia. */
+const RAPIDO = new URLSearchParams(location.search).get("rapido") === "1";
 export function decir(texto, { g = "m", p = 1, r = 1, i = 0, desde = null, alIniciar, alTerminar } = {}){
   return new Promise(ok => {
     const fin = () => { alTerminar && alTerminar(); ok(); };
-    if (!VOZ.sup || SON.mudo){ const ms = Math.min(9000, 900 + texto.length * 55); alIniciar && alIniciar(); setTimeout(fin, ms); return; }
+    if (!VOZ.sup || SON.mudo){ const ms = Math.min(9000, 900 + texto.length * 55) * (RAPIDO ? .08 : 1); alIniciar && alIniciar(); setTimeout(fin, ms); return; }
     try { speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(paraVoz(texto)), v = vozPara(g, i); if (v){ u.voice = v; u.lang = v.lang; } else u.lang = "es-CR";
       u.pitch = p; u.rate = r;

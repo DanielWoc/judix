@@ -1,13 +1,14 @@
 // JUDIX · Reconocimiento judicial inmersivo — piloto del Juicio 03 (Supermercados La Canasta, pasillo 7).
-// Flujo: carga → pantalla de inicio (calidad, sonido) → llegada en vehículo → saludo → recorrido libre con herramientas.
-// La dinámica jurídica (apertura, constataciones, observaciones, constancia y calificación) se monta sobre este
-// recorrido según el guion que apruebe el autor (piloto/guion-juridico-p03.md).
+// Flujo: carga → pantalla de inicio (calidad, sonido) → llegada en vehículo → saludo → apertura y decisiones →
+// recorrido libre con herramientas e intervenciones → constancia y calificación (guion aprobado: piloto/guion-juridico-p03.md).
+// Con ?integrado=1 se abre dentro de la copia del juego (piloto/juego.html) y le devuelve el resultado.
 import { THREE, M, crearRender, bucle, controles, JUGADOR, PROGRESO, CALIDADES, exposicion, registrarInteractivo, ES_MOVIL, soltarPuntero } from "./motor.js";
 import { construir, L, P, OBJ } from "./escena.js";
 import { animarPersonajes } from "./personajes.js";
 import { iniciarSonido, paso, EFECTO, SON, callar } from "./sonido.js";
 import { montarInterfaz, clicCentro, crearLlovizna, registrarExaminables, subtitulo, aviso, anotar, precargarHerramientas } from "./herramientas.js";
 import { prepararReparto, llegada, saludo, perfilJugador, NPC, fundido } from "./llegada.js";
+import { iniciarDiligencia, DIL } from "./diligencia.js";
 
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -24,7 +25,7 @@ async function iniciar(){
   registrarExaminables((malla, item) => registrarInteractivo(malla, item));
   for (const k in NPC) registrarInteractivo(NPC[k].root, { nombre: NPC[k].nombre + " · " + NPC[k].rol, texto: NPC[k].rol + "." });
   ESTADO.listo = true; ESTADO.R = R;
-  window.JX = { M, L, P, OBJ, JUGADOR, THREE, ESTADO, NPC };
+  window.JX = { M, L, P, OBJ, JUGADOR, THREE, ESTADO, NPC, DIL };
   $("carga").hidden = true;
   if (Q.get("prueba") === "1"){ M.camara.position.set(...(Q.get("pos") || "-4,1.65,6").split(",").map(Number)); window.JX_LISTO = true; return; }
   montarInterfaz({}); await precargarHerramientas();
@@ -55,14 +56,11 @@ async function comenzar(saltar){
   ESTADO.fase = "recorrido";
   $("hud").classList.add("visible");
   aviso(ES_MOVIL ? "Mueva con la palanca (izquierda) y mire deslizando a la derecha. Toque para examinar." : "Haga clic para controlar la vista. W A S D para caminar, ratón para mirar, E para examinar. Teclas 1 a 5: herramientas.", 7000);
-  saludo(ESTADO.perfil, subtitulo).then(() => { ESTADO.fase = "sitio"; pendienteGuion(); });
+  await saludo(ESTADO.perfil, subtitulo);
+  anotar("nota", "Llegada al sitio: Supermercados La Canasta, pasillo 7. Están presentes las partes, sus abogados y la testigo.");
+  ESTADO.fase = "diligencia"; await iniciarDiligencia(ESTADO.perfil);
 }
 function cartel(t){ const c = $("cartel"); c.textContent = t; c.classList.add("on"); setTimeout(() => c.classList.remove("on"), 4200); }
-/** Mientras el autor no apruebe el guion jurídico, el piloto ofrece el recorrido libre con herramientas. */
-function pendienteGuion(){
-  anotar("nota", "Llegada al sitio: Supermercados La Canasta, pasillo 7. Están presentes las partes y sus abogados.");
-  const p = $("pendiente"); p.hidden = false; setTimeout(() => p.classList.add("on"), 50);
-}
 
 /** Medidor de rendimiento (?fps=1): cuadros por segundo, resolución interna y calidad. */
 function medidorFps(){

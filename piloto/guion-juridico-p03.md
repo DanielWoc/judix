@@ -2,7 +2,7 @@
 
 **«El accidente en el supermercado»** · Exp. 26-003390-0000-CI · Ordinario de responsabilidad del comerciante
 
-**Estado: BORRADOR para aprobación del autor.** Nada de este guion entra al juego publicado sin su visto bueno.
+**Estado: APROBADO por el autor el 28 de diciembre de 2026** (hechos H1 a H4, decisiones 1, 3, 4, 5 y 6, LexAi y rúbrica). Programado en `reconocimiento/js/guion.js` y `reconocimiento/js/diligencia.js`. Las líneas de enlace del apartado 7 se añadieron al programar y esperan su visto bueno. El juego publicado (`index.html`) no se ha modificado; la integración está en la copia de prueba `piloto/juego.html`.
 Base normativa verificada en el texto del SCIJ que el autor aportó (Ley 9342, versión 5 de 5): artículos 41.4 (incisos 4, 5 y 6), 41.5, 46.1, 46.2 (incisos 1 a 4) y 47.
 
 ---
@@ -135,7 +135,22 @@ Marcar como **percibido** un hecho que el juez no examinó cuenta como **constat
 - En la retroalimentación de la sentencia se citan lo constatado y lo omitido. Ejemplo: «Según el reconocimiento, las señales se guardaban a 15,3 m de la entrada del pasillo y el exhibidor impedía ver su fondo desde las cajas.»
 - **Las opciones y los puntos de la sentencia no cambian**, salvo que usted decida que el reconocimiento deba modificarlos.
 
-## 6. Decisiones pendientes del autor
-1. Aprobar los hechos nuevos H1 a H4, o indicar otros.
-2. Aprobar los textos de las decisiones 1, 3, 4, 5 y 6, y las intervenciones de LexAi.
-3. Aprobar la rúbrica y las penalizaciones.
+## 6. Decisiones del autor
+1. Hechos nuevos H1 a H4: **aprobados** (28/12/2026).
+2. Textos de las decisiones 1, 3, 4, 5 y 6 y las intervenciones de LexAi: **aprobados** (28/12/2026).
+3. Rúbrica y penalizaciones: **aprobadas** (28/12/2026).
+4. Líneas de enlace del apartado 7: **pendientes de visto bueno**.
+
+## 7. Líneas de enlace añadidas al programar (pendientes de visto bueno)
+No cambian ninguna decisión, opción ni puntaje; solo dan continuidad oral a lo que el guion ya resuelve.
+
+| Momento | Quién | Texto |
+|---|---|---|
+| Decisión 4, opción A (rechaza la pregunta sugestiva y permite reformular) | Lic. Óscar Villalobos | «Reformulo. Desde la caja dos, ¿qué parte del pasillo se ve?» |
+| Decisión 4, opciones A y B (después de la pregunta) | Yesenia Campos Ruiz | «Se ve la primera parte, donde están los jugos. El fondo no se ve: lo tapa el exhibidor.» |
+| Decisión 6, opción A (intimación con advertencia) | Federico Arias Soto | «Está bien. Voy a abrir la bodega.» |
+| Decisión 6, opción B (allanamiento) | Federico Arias Soto | «Abro, pero bajo protesta.» |
+| Cierre, con grabación | Juez o jueza | «Se da por concluido el reconocimiento judicial. Se cierra la grabación.» |
+| Cierre, sin grabación | Juez o jueza | «Se da por concluido el reconocimiento judicial.» |
+
+Con la opción C de la decisión 4 (prohibir al abogado seguir preguntando) la testigo no responde. Con las opciones C y D de la decisión 6 la bodega queda cerrada.

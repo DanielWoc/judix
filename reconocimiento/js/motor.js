@@ -235,8 +235,8 @@ export function aplicarCamara(){
 let acumFps = 0, cuadros = 0, ajusteT = 0;
 export function bucle(){
   M.renderer.setAnimationLoop(() => {
-    M.reloj.update(); const dt = Math.min(.05, M.reloj.getDelta()); M.dt = dt; M.tiempo += dt;
-    acumFps += dt; cuadros++; if (acumFps >= 1){ M.fps = cuadros / acumFps; acumFps = 0; cuadros = 0; resolucionDinamica(); }
+    M.reloj.update(); const bruto = M.reloj.getDelta(), dt = Math.min(.05, bruto); M.dt = dt; M.dtReal = Math.min(.25, bruto); M.tiempo += dt;
+    acumFps += bruto; cuadros++; if (acumFps >= 1){ M.fps = cuadros / acumFps; acumFps = 0; cuadros = 0; resolucionDinamica(); }   // fps reales; la simulación avanza a lo sumo 50 ms por cuadro
     if (M.pausa) return;
     M.renderer.info.autoReset = false; M.renderer.info.reset();             // contadores de todo el cuadro (escena + posproceso)
     if (M.Q.sombraCada > 1){ M.renderer.shadowMap.autoUpdate = false; M.cuadro = (M.cuadro || 0) + 1; if (M.cuadro % M.Q.sombraCada === 0) M.renderer.shadowMap.needsUpdate = true; }

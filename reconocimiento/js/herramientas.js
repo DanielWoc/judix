@@ -43,9 +43,9 @@ export function montarInterfaz({ alAbrirLibreta } = {}){
   hud.querySelectorAll(".panel .x").forEach(b => b.addEventListener("click", () => cerrarPaneles()));
   addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input,textarea")) return;
     const k = { Digit1: "cinta", Digit2: "camara", Digit3: "linterna", Digit4: "mapa", KeyM: "mapa", Digit5: "libreta", KeyN: "libreta" }[e.code];
-    if (k && JUGADOR.activo !== null) usar(k);
+    if (k && JUGADOR.activo !== null && !M.dialogo) usar(k);
     if (e.code === "Escape") cerrarPaneles();
-    if (e.code === "KeyE") interactuar(); });
+    if (e.code === "KeyE" && !M.dialogo) interactuar(); });
   HERR.alAbrirLibreta = alAbrirLibreta;
   M.cada.push(actualizarHUD);
 }

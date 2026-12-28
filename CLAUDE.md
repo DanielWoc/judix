@@ -20,7 +20,9 @@ y usa imágenes de `img/`. Los modelos 3D nuevos van en `models/`.
 ## Piloto del reconocimiento judicial inmersivo (Juicio 03)
 - Módulo aparte, sin tocar `index.html`: `reconocimiento/supermercado.html` + `reconocimiento/js/` (three 0.187 en módulos, postprocessing, n8ao; importmap a cdn.jsdelivr.net/npm con versión exacta). Página informativa en `piloto/`.
 - Escenario en `models/sitios/supermercado/` (≤ 40 MB por escenario, recursos CC0 registrados en `CREDITOS.md`); se regenera con `herramientas/sitios/` (`preparar.mjs`, `modelar.mjs`, `arbol.mjs`). No usar cajas ni figuras geométricas como sustituto de modelos.
-- La parte jurídica (apertura, observaciones, examen de la testigo en el sitio, incidencia y constancia PERCIBIDO / INFERIDO / ALEGADO) se programa solo según `piloto/guion-juridico-p03.md` aprobado por el autor. No extender a otros juicios hasta que el autor apruebe el piloto.
+- La parte jurídica (apertura, observaciones, examen de la testigo en el sitio, incidencia y constancia PERCIBIDO / INFERIDO / ALEGADO) se programa solo según `piloto/guion-juridico-p03.md`, aprobado por el autor el 28/12/2026: textos en `reconocimiento/js/guion.js`, dinámica y calificación (11 puntos) en `reconocimiento/js/diligencia.js`. No extender a otros juicios hasta que el autor apruebe el piloto.
+- Integración en prueba: `piloto/juego.html` es una copia del juego generada con `node herramientas/piloto/copiar-juego.mjs` (no editarla a mano; regenerarla si cambia `index.html`). En el Juicio 03 abre `reconocimiento/supermercado.html?integrado=1`, que devuelve el resultado por `postMessage` (`tipo: "judix-reconocimiento"`). `index.html` no se toca hasta que el autor apruebe el piloto.
+- Pruebas rápidas del módulo: `?rapido=1` acorta las pausas de las voces; `?perfil=juez|jueza`, `?calidad=alta|media|baja`, `?fps=1`.
 
 ## Reglas que no se negocian
 1. No inventar artículos, jurisprudencia ni requisitos procesales. No cambiar el contenido jurídico de los casos sin que el autor lo pida.
