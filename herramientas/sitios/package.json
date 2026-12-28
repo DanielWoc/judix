@@ -1,0 +1,14 @@
+{
+  "name": "judix-sitios",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas para preparar los escenarios 3D de los reconocimientos judiciales de JUDIX",
+  "dependencies": {
+    "@gltf-transform/core": "4.2.1",
+    "@gltf-transform/extensions": "4.2.1",
+    "@gltf-transform/functions": "4.2.1",
+    "meshoptimizer": "0.22.0",
+    "sharp": "0.34.3",
+    "three": "0.187.0"
+  }
+}

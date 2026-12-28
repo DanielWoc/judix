@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUDIX · Piloto del reconocimiento judicial inmersivo</title>
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:#0d1114;color:#e9eef1;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:36px 22px 80px}
+  .sello{font-size:12px;letter-spacing:.18em;color:#f5c400;font-weight:700;text-transform:uppercase}
+  h1{font-size:clamp(26px,4.2vw,38px);margin:8px 0 6px}
+  .sub{color:#b9c4ca;margin:0 0 22px}
+  .boton{display:inline-block;background:#17663a;border:1px solid #1f8a4e;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:9px;margin:6px 8px 6px 0}
+  .boton.sec{background:#1b252b;border-color:#ffffff33}
+  .caja{background:#151d22;border:1px solid #ffffff1c;border-radius:12px;padding:18px 22px;margin:22px 0}
+  .caja h2{margin:0 0 8px;font-size:19px}
+  .estado{border-color:#f5c40066}.estado h2{color:#f5c400}
+  ul{padding-left:20px}li{margin:4px 0}
+  img{width:100%;border-radius:10px;border:1px solid #ffffff22}
+  kbd{background:#263139;border-radius:4px;padding:1px 6px;font-family:inherit;font-size:.92em}
+  footer{margin-top:40px;font-size:12.5px;color:#9aa7ae;text-align:center;border-top:1px solid #ffffff1c;padding-top:16px}
+  .bandera{display:inline-flex;flex-direction:column;width:22px;height:13px;vertical-align:-2px;margin-right:6px}.bandera i{flex:1}.bandera i:nth-child(1),.bandera i:nth-child(5){background:#002b7f}.bandera i:nth-child(2),.bandera i:nth-child(4){background:#fff}.bandera i:nth-child(3){background:#ce1126;flex:2}
+</style>
+</head>
+<body>
+<main>
+  <div class="sello">JUDIX · Juicio 03 · Piloto</div>
+  <h1>Reconocimiento judicial inmersivo</h1>
+  <p class="sub">Supermercados La Canasta, pasillo 7 · Expediente 26-003390-0000-CI · Andrea Céspedes Mora contra Supermercados La Canasta S.A.</p>
+  <a class="boton" href="../reconocimiento/supermercado.html">Entrar al reconocimiento</a>
+  <a class="boton sec" href="../reconocimiento/supermercado.html?calidad=baja">Entrar en calidad baja (teléfonos modestos)</a>
+
+  <div class="caja estado">
+    <h2>Estado del piloto</h2>
+    <p>Está disponible el <b>escenario completo</b>: llegada del despacho en vehículo, saludo de la técnica judicial y de las partes, recorrido libre en primera persona por el supermercado, la bodega y la calle, sonido espacial y las herramientas de la diligencia (cinta métrica, cámara, linterna, plano y libreta).</p>
+    <p>La <b>parte jurídica</b> (apertura, verificación de asistentes, delimitación del objeto, observaciones de las partes, examen de la testigo en el sitio, incidencia de la bodega cerrada y constancia final con calificación) se programará según el <a href="https://github.com/DanielWoc/judix/blob/main/piloto/guion-juridico-p03.md">guion jurídico</a> (borrador) que apruebe el autor. El juego principal no se ha modificado.</p>
+  </div>
+
+  <div class="caja">
+    <h2>Controles</h2>
+    <ul>
+      <li><b>Computadora:</b> haga clic sobre la escena para controlar la vista. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> para caminar, <kbd>Shift</kbd> para apresurar el paso, ratón para mirar, <kbd>E</kbd> o clic para examinar. Herramientas: <kbd>1</kbd> cinta, <kbd>2</kbd> cámara, <kbd>3</kbd> linterna, <kbd>4</kbd> plano, <kbd>5</kbd> libreta. <kbd>Esc</kbd> libera el ratón.</li>
+      <li><b>Teléfono o tableta:</b> palanca de movimiento en la mitad izquierda, deslizar en la mitad derecha para mirar, toque breve para examinar.</li>
+      <li><b>Realidad virtual (opcional):</b> si el navegador del visor admite WebXR, aparece el botón «Realidad virtual» en la pantalla de inicio.</li>
+      <li>Para medir el rendimiento, agregue <code>?fps=1</code> a la dirección; la calidad se puede fijar con <code>?calidad=alta</code>, <code>media</code> o <code>baja</code>.</li>
+    </ul>
+  </div>
+
+  <div class="caja">
+    <h2>Antes y después (cinco ángulos)</h2>
+    <img src="comparacion-antes-despues.jpg" alt="Comparación de la escena anterior y la escena nueva desde cinco ángulos">
+  </div>
+
+  <div class="caja">
+    <h2>Recursos y licencias</h2>
+    <p>Modelos, materiales e iluminación de Poly Haven y ambientCG (CC0); personajes de Microsoft Rocketbox (MIT); productos, marcas, rótulos y vehículo de creación propia, ficticios. El sonido se sintetiza en el navegador. Detalle completo en <a href="https://github.com/DanielWoc/judix/blob/main/CREDITOS.md">CREDITOS.md</a>.</p>
+  </div>
+
+  <footer><span class="bandera" aria-label="Costa Rica"><i></i><i></i><i></i><i></i><i></i></span>JUDIX — JUSTICIA, LÓGICA Y SÚPER INTELIGENCIA<br>Videojuego creado y desarrollado por el MSc. Wálther Obando Corrales. © 2026 Wálther Obando Corrales. Todos los derechos reservados.<br>JUDIX es un juego docente independiente, sin respaldo institucional.</footer>
+</main>
+</body>
+</html>

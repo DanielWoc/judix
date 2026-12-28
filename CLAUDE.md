@@ -17,6 +17,11 @@ y usa imágenes de `img/`. Los modelos 3D nuevos van en `models/`.
 - **LexAi:** usa SIEMPRE las capas originales `img/lexai-torso.webp`, `img/lexai-brazo-izq.webp`, `img/lexai-brazo-der.webp` y el rostro SVG de `lexHTML()`. No sustituirlo por otro robot.
 - **Voces:** `PERFIL` (síntesis del navegador). El género de la voz depende del perfil, nunca del nombre.
 
+## Piloto del reconocimiento judicial inmersivo (Juicio 03)
+- Módulo aparte, sin tocar `index.html`: `reconocimiento/supermercado.html` + `reconocimiento/js/` (three 0.187 en módulos, postprocessing, n8ao; importmap a cdn.jsdelivr.net/npm con versión exacta). Página informativa en `piloto/`.
+- Escenario en `models/sitios/supermercado/` (≤ 40 MB por escenario, recursos CC0 registrados en `CREDITOS.md`); se regenera con `herramientas/sitios/` (`preparar.mjs`, `modelar.mjs`, `arbol.mjs`). No usar cajas ni figuras geométricas como sustituto de modelos.
+- La parte jurídica (apertura, observaciones, examen de la testigo en el sitio, incidencia y constancia PERCIBIDO / INFERIDO / ALEGADO) se programa solo según `piloto/guion-juridico-p03.md` aprobado por el autor. No extender a otros juicios hasta que el autor apruebe el piloto.
+
 ## Reglas que no se negocian
 1. No inventar artículos, jurisprudencia ni requisitos procesales. No cambiar el contenido jurídico de los casos sin que el autor lo pida.
 2. Órganos revisores: usar exclusivamente «TRIBUNAL DE APELACIÓN» y «SALA DE CASACIÓN». JUDIX es un juego independiente, sin respaldo institucional.
