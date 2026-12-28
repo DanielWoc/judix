@@ -2,7 +2,7 @@
 
 **«El accidente en el supermercado»** · Exp. 26-003390-0000-CI · Ordinario de responsabilidad del comerciante
 
-**Estado: APROBADO por el autor el 28 de diciembre de 2026** (hechos H1 a H4, decisiones 1, 3, 4, 5 y 6, LexAi y rúbrica). Programado en `reconocimiento/js/guion.js` y `reconocimiento/js/diligencia.js`. Las líneas de enlace del apartado 7 se añadieron al programar y esperan su visto bueno. El juego publicado (`index.html`) no se ha modificado; la integración está en la copia de prueba `piloto/juego.html`.
+**Estado: APROBADO por el autor el 28 de diciembre de 2026** (hechos H1 a H4, decisiones 1, 3, 4, 5 y 6, LexAi, rúbrica y líneas de enlace del apartado 7). Programado en `reconocimiento/js/guion.js` y `reconocimiento/js/diligencia.js`. El juego publicado (`index.html`) no se ha modificado; la integración está en la copia de prueba `piloto/juego.html`.
 Base normativa verificada en el texto del SCIJ que el autor aportó (Ley 9342, versión 5 de 5): artículos 41.4 (incisos 4, 5 y 6), 41.5, 46.1, 46.2 (incisos 1 a 4) y 47.
 
 ---
@@ -139,9 +139,9 @@ Marcar como **percibido** un hecho que el juez no examinó cuenta como **constat
 1. Hechos nuevos H1 a H4: **aprobados** (28/12/2026).
 2. Textos de las decisiones 1, 3, 4, 5 y 6 y las intervenciones de LexAi: **aprobados** (28/12/2026).
 3. Rúbrica y penalizaciones: **aprobadas** (28/12/2026).
-4. Líneas de enlace del apartado 7: **pendientes de visto bueno**.
+4. Líneas de enlace del apartado 7: **aprobadas** (28/12/2026).
 
-## 7. Líneas de enlace añadidas al programar (pendientes de visto bueno)
+## 7. Líneas de enlace añadidas al programar (aprobadas por el autor el 28/12/2026)
 No cambian ninguna decisión, opción ni puntaje; solo dan continuidad oral a lo que el guion ya resuelve.
 
 | Momento | Quién | Texto |
