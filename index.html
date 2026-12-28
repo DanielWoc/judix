@@ -1,5 +1,6 @@
 <meta charset="utf-8">
-<title>JUDIX 2.0</title>
+<title>JUDIX 3.0</title>
+<script src="acceso.js" data-raiz=""></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -176,7 +177,7 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
 @media (max-width:400px){.seg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== JUDIX 2.0 ===== */
+/* ===== JUDIX 3.0 ===== */
 .muted{color:var(--muted)}
 .btn.chico{min-height:40px;padding:8px 14px;font-size:12.5px}
 .avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--gold);background:radial-gradient(circle at 50% 35%,#2a3a60,#101a30);font-family:var(--f-display);font-size:18px;color:var(--gold2)}
@@ -185,6 +186,7 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
 #registro{max-width:860px;margin:0 auto;display:grid;gap:22px;padding-top:20px}
 .bienv{font-size:clamp(23px,4.6vw,36px);color:var(--gold2);text-align:center;line-height:1.25}
 .lema-top{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.16em;color:var(--holo);text-align:center}
+.version{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.12em;color:var(--muted);text-align:center;margin:0}
 .formreg{display:grid;gap:18px;padding:20px;border:1px solid var(--line);border-radius:6px;background:#0D1526}
 .perfiles{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
 .perfiles legend{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;padding:0}
@@ -417,6 +419,10 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
 .autoria{max-width:960px;margin:34px auto 0;padding:20px 0 4px;border-top:1px solid var(--line);display:grid;gap:6px;text-align:center}
 .autoria p{color:#FFFFFF;font-size:16px;line-height:1.5;text-wrap:balance}
 
+#capaInm{position:fixed;inset:0;z-index:8000;background:#05080a}#capaInm iframe{display:block;width:100%;height:100%;border:0}
+#inmClasico{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:2;font:600 12px Barlow,system-ui,sans-serif;color:#fff;background:#0009;border:1px solid #ffffff40;border-radius:6px;padding:5px 12px;cursor:pointer}
+#capaConst{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000a;padding:14px}#capaConst .hoja{max-width:820px;width:100%;max-height:88vh;overflow:auto}
+.doc .fotos-inm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.doc .fotos-inm img{width:100%;border-radius:4px}.doc .fotos-inm figcaption{font-size:11px;color:var(--muted)}
 </style>
 
 <!-- PRESENTACIÓN: PORTADA Y VIDEOS -->
@@ -424,6 +430,7 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
   <div class="intro-portada" id="introPortada">
     <img class="logo" src="img/logo.jpg" alt="JUDIX. Justicia, lógica y súper inteligencia">
     <p class="lema-top">JUDIX — JUSTICIA, LÓGICA Y SÚPER INTELIGENCIA</p>
+    <p class="version">VERSIÓN 3.0 · 28 DE DICIEMBRE DE 2026</p>
     <div class="intro-acc"><button type="button" class="btn" id="btnEntrar">Entrar al juego ▸</button><button type="button" class="btn sec" id="btnGaleria">Galería de anuncios</button></div>
   </div>
   <div class="galeria" id="galeria" hidden>
@@ -471,7 +478,7 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
   <p class="eslogan">JUDIX — JUSTICIA, LÓGICA Y SÚPER INTELIGENCIA</p>
   <div class="perfilbar">
     <div class="pb-id"><span class="avatar" id="hubAvatar" aria-hidden="true"></span><div><b id="hubNombre"></b><span class="c" id="hubCarrera"></span></div></div>
-    <div class="pb-acc"><button type="button" class="btn sec chico" id="btnIrTray">Trayectoria</button><button type="button" class="btn sec chico" id="btnConfig">Configuración</button><button type="button" class="btn sec chico" id="btnGalHub">Anuncios</button></div>
+    <div class="pb-acc"><button type="button" class="btn sec chico" id="btnIrTray">Trayectoria</button><button type="button" class="btn sec chico" id="btnConfig">Configuración</button><button type="button" class="btn sec chico" id="btnGalHub">Anuncios</button><button type="button" class="btn sec chico" id="btnCerrarAcceso" title="Cerrar el acceso con clave en este dispositivo">Cerrar acceso</button></div>
   </div>
   <div class="bloques">
     <img class="afiche" src="img/afiche.jpg" alt="Afiche de JUDIX: el Juez Woc en su estrado, entre dos abogados que argumentan">
@@ -518,7 +525,7 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
 <!-- PIE DE AUTORÍA -->
 <footer class="autoria">
   <p>Videojuego creado y desarrollado por el MSc. Wálther Obando Corrales.</p>
-  <p>Proyecto en constante evolución, sujeto a revisión, pruebas, actualización y mejora continua.</p>
+  <p>Proyecto en constante evolución, sujeto a revisión, pruebas, actualización y mejora continua. Versión 3.0 (28 de diciembre de 2026).</p>
   <p>© 2026 Wálther Obando Corrales. Todos los derechos reservados.</p>
 </footer>
 
@@ -531,12 +538,13 @@ td.m{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:now
     <span class="quien" id="hudQuien"></span>
     <span class="fase" id="hudFase"></span>
     <span class="indice">Nota <b id="hudIndice">—</b>/100</span>
-    <button type="button" class="salir conm" id="btnVoz" aria-pressed="true" title="Activar o silenciar las voces">VOZ</button><button type="button" class="salir conm" id="btnSub" aria-pressed="true" title="Mostrar u ocultar los subtítulos">SUBT</button><button type="button" class="salir conm" id="btnSon" aria-pressed="true" title="Activar o silenciar música y efectos">SONIDO</button><button type="button" class="salir" id="btnSalir" aria-label="Salir al centro de carrera">Salir</button>
+    <button type="button" class="salir conm" id="btnVoz" aria-pressed="true" title="Activar o silenciar las voces">VOZ</button><button type="button" class="salir conm" id="btnSub" aria-pressed="true" title="Mostrar u ocultar los subtítulos">SUBT</button><button type="button" class="salir conm" id="btnSon" aria-pressed="true" title="Activar o silenciar música y efectos">SONIDO</button><button type="button" class="salir" id="btnConst" hidden title="Consultar la constancia del reconocimiento judicial">CONSTANCIA</button><button type="button" class="salir" id="btnSalir" aria-label="Salir al centro de carrera">Salir</button>
   </div>
   <div id="tag" class="tag" hidden></div>
   <div id="lexFloat" class="lexdock" hidden><button type="button" id="lexFloatBtn" class="lexfab" aria-label="Hablar con LexAi"></button><p id="lexBub" class="lexbub" role="status" hidden></p></div>
   <div id="capaDlg" class="capa" hidden></div>
   <div id="capaHoja" class="capa" hidden></div>
+  <div id="capaConst" hidden></div>
   <div id="faseCard" class="fasecard" hidden></div>
   <div id="cargando" class="cargando">PREPARANDO LA SALA…</div>
 </section>
@@ -1815,7 +1823,7 @@ function metaCamara(t){ if (SHOTS[camShot]) return SHOTS[camShot](t); if (H[camS
 
 function tick(){
   requestAnimationFrame(tick);
-  if ($("juego").hidden || !GL) return;
+  if ($("juego").hidden || !GL || window.PAUSA3D) return;
   const dt = Math.min(clock.getDelta(), .05); t3 += dt;
   for (const h of HUM) animarHumano(h, dt, t3); animarLex(dt);
   H.juez.pose = H.juez.pose === "gavel" ? "gavel" : (pensando ? "think" : (H.juez.pose === "think" ? null : H.juez.pose));
@@ -2321,6 +2329,7 @@ function asentar(i){
 
 /* ======================= FLUJO GENERAL ======================= */
 function pintar(){
+  { const b = $("btnConst"); if (b) b.hidden = !(S && S.reconInm); }
   SNAP = JSON.parse(JSON.stringify(S));
   clearTimeout(temporizador); detenerTipeo(); callar(); ocultarCapas(); lexTalk(false);
   const e = GUION[S.i];
@@ -2341,7 +2350,7 @@ function pintar(){
     case "dec": case "ia": return mostrarDecision(e);
     case "clas": return mostrarClasificacion();
     case "protocolo": return mostrarProtocolo(e);
-    case "recon": return mostrarReconocimiento(e);
+    case "recon": return e.inmersivo ? reconInmersivo(e) : mostrarReconocimiento(e);
     case "sent": return mostrarSentencia(e);
     case "agravios": return mostrarAgravios(e);
     case "tribunal": pensando = false; temporizador = setTimeout(() => mostrarTribunal(e), GL ? 2600 : 0); SFX.fase(); return;
@@ -2465,7 +2474,7 @@ function decidir(e, j){
     $("lexZona").querySelectorAll(".lexeval button, .lexjust textarea").forEach(b => b.disabled = true);
     lexFace(cs.tipo === "err" ? (cs.clas === "err" || j !== cs.sug ? "worried" : "neutral") : "happy", $("lexZona"));
   }
-  const nota2 = e.nota ? `<p class="nota-reg" style="color:#CFE2FF">${e.nota}</p>` : "";
+  const nota2 = (e.nota ? `<p class="nota-reg" style="color:#CFE2FF">${e.nota}</p>` : "") + (e.reconInm && S.reconInm ? `<p class="nota-reg" style="color:#CFE2FF">${escInm(S.reconInm.resumen)}</p>` : "");
   $("fbZona").innerHTML = `<div class="fb ${nv}" role="status"><span class="v">${et}</span><p>${tx(o.fb)}</p>${nota2}<span class="pts">+${o.p} de ${max} · ${CAT[e.cat]}</span></div>${lexFb}${e.fundR ? bloqueFundamento(e.rap) : ""}<div class="acciones"><button type="button" class="btn" id="btnSigDec">Continuar ▸</button></div>`;
   const bc = $("btnCopiarProy"); if (bc) bc.addEventListener("click", copiarProy);
   $("btnSigDec").addEventListener("click", avanzar); $("btnSigDec").focus({preventScroll:true});
@@ -3116,6 +3125,47 @@ function enfocarPunto(p){
 
 /* --- Reconocimiento judicial interactivo --- */
 const RC = { examinar:null };
+/* ===== Reconocimiento judicial inmersivo del Juicio 03 (reconocimiento/supermercado.html) ===== */
+function escInm(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+const numInm = n => Number(n).toLocaleString("es-CR", {maximumFractionDigits:1});
+function reconInmersivo(e){
+  callar(); if (SND.ctx) SND.ctx.suspend();
+  const q = new URLSearchParams(location.search), extra = ["calidad", "rapido", "fps"].filter(k => q.get(k)).map(k => "&" + k + "=" + encodeURIComponent(q.get(k))).join("");
+  const capa = document.createElement("div"); capa.id = "capaInm";
+  capa.innerHTML = `<iframe src="reconocimiento/supermercado.html?integrado=1${extra}" allow="xr-spatial-tracking; fullscreen; autoplay" title="Reconocimiento judicial inmersivo"></iframe><button type="button" id="inmClasico">Usar el reconocimiento clásico</button>`;
+  document.body.appendChild(capa); window.PAUSA3D = true;
+  const fin = () => { removeEventListener("message", alMsj); capa.remove(); window.PAUSA3D = false; if (SND.ctx) audioInit(); };
+  const alMsj = ev => { if (ev.origin !== location.origin || !ev.data || ev.data.tipo !== "judix-reconocimiento") return; fin(); aplicarReconInm(e, ev.data); };
+  addEventListener("message", alMsj);
+  $("inmClasico").addEventListener("click", () => { if (!confirm("¿Prefiere hacer el reconocimiento en la versión clásica? Se perderá el avance en el sitio.")) return; fin(); mostrarReconocimiento(e); });
+  const f = capa.querySelector("iframe"); f.addEventListener("load", () => { try { f.contentWindow.focus(); } catch (er){} });
+}
+function actaInm(R){
+  const g = k => R.filas.filter(f => f.clase === k).map(f => `<li>${escInm(f.t)}</li>`).join("") || "<li>—</li>";
+  return `<div class="doc"><div class="cab"><h3>Constancia del reconocimiento judicial</h3><span>${escInm(R.documentacion)}</span></div>
+    <p><span class="k">El tribunal constata</span></p><ul>${g("P")}</ul>
+    <p><span class="k">Manifestaciones de las partes y de la testigo</span></p><ul>${g("A")}</ul>
+    <p><span class="k">Apreciaciones que no son constatación</span></p><ul>${g("I")}</ul>
+    ${R.mediciones && R.mediciones.length ? `<p><span class="k">Mediciones</span></p><ul>${R.mediciones.map(m => `<li>${numInm(m.distancia)} m, desde ${escInm(m.desde)} hasta ${escInm(m.hasta)}</li>`).join("")}</ul>` : ""}
+    ${R.fotos && R.fotos.length ? `<p><span class="k">Fotografías</span></p><div class="fotos-inm">${R.fotos.map((f, i) => `<figure><img src="${/^data:image\/(jpeg|png|webp);base64,/.test(f.img) ? f.img : ""}" alt="Fotografía ${i + 1}"><figcaption>Foto ${i + 1} · ${escInm(f.lugar)}</figcaption></figure>`).join("")}</div>` : ""}</div>`;
+}
+function aplicarReconInm(e, R){
+  const max = 11, tot = Math.max(0, Math.min(max, Number(R.total) || 0));
+  sumar(e.cat, tot, max);
+  (R.fallos || []).forEach(f => S.fallos.push({cat:e.cat, q:String(f.q), fb:String(f.fb)}));
+  S.log.push({f:"", q:"Reconocimiento judicial (inmersivo)", a:R.rubros.map(r => `${r.t} ${numInm(r.p)}/${r.max}`).join(" · "), nv:nivel(tot, max)});
+  S.reconInm = R; S.recon = S.recon || {}; S.recon[e.sitio] = {inmersivo:true, total:tot};
+  hud(); const nv = nivel(tot, max); (nv === "full" ? SFX.ok : nv === "part" ? SFX.parcial : SFX.mal)();
+  mostrarHoja(`<p class="eyebrow">Reconocimiento judicial · art. 46 CPC</p>${actaInm(R)}
+    <div class="fb ${nv}"><span class="v">Reconocimiento judicial · +${numInm(tot)} de ${max}</span><p>${R.rubros.map(r => `${escInm(r.t)} ${numInm(r.p)}/${r.max}`).join(" · ")}. ${escInm(R.resumen)}</p><span class="pts">${CAT[e.cat]}</span></div>
+    <div class="acciones"><button type="button" class="btn" data-sig>Regresar a la sala de audiencias ▸</button></div>`);
+  $("btnConst").hidden = false;
+}
+function verConstancia(){
+  if (!S || !S.reconInm) return; const c = $("capaConst");
+  c.innerHTML = `<div class="hoja"><p class="eyebrow">Consulta · reconocimiento judicial del pasillo 7</p>${actaInm(S.reconInm)}<div class="acciones"><button type="button" class="btn" id="btnConstCerrar">Cerrar ▸</button></div></div>`;
+  c.hidden = false; $("btnConstCerrar").addEventListener("click", () => c.hidden = true); c.addEventListener("click", ev => { if (ev.target === c) c.hidden = true; }, {once:true});
+}
 function mostrarReconocimiento(e){
   const st = { obj:new Set(), vistos:new Set(), reg:new Set(), obs:{}, doc:null };
   const max = { obj:3, reg:3, obs:e.obs.reduce((a, o) => a + Math.max(...o.ops.map(x => x.p)), 0), doc:1 };
@@ -3436,7 +3486,7 @@ const AUDIENCIAS = [
       {t:"Por medio de cualquier empleado que esté disponible ese día.", p:0, fb:"Un empleado cualquiera no representa a la sociedad; puede, en su caso, declarar como testigo."},
       {t:"No se recibe: una sociedad no puede declarar.", p:0, fb:"Las personas jurídicas también rinden declaración de parte, por medio de su representación."}]},
     aOrden(true),
-    {t:"recon", cat:"prb", sitio:"super", q:"Antes de entrar al pasillo 7, fije el objeto del reconocimiento. ¿Qué aspectos debe constatar?",
+    {t:"recon", inmersivo:true, cat:"prb", sitio:"super", q:"Antes de entrar al pasillo 7, fije el objeto del reconocimiento. ¿Qué aspectos debe constatar?",
       asisten:["vega","mora"], posAsisten:[[-.8, 5.2], [.8, 5.2]],
       aspectos:[{t:"Material y acabado del piso.", ok:true}, {t:"Ubicación de las señales de advertencia.", ok:true}, {t:"Visibilidad a lo largo del pasillo.", ok:true},
         {t:"Distribución de las áreas y los implementos de limpieza.", ok:true}, {t:"Si había líquido en el piso el día de la caída.", ok:false},
@@ -3499,7 +3549,7 @@ const AUDIENCIAS = [
       {t:"Descartar la grabación, porque no se distingue bien el rostro.", p:1, fb:"La calidad de la imagen se pondera, pero no elimina lo que la grabación sí muestra: el tiempo sin señalizar."},
       {t:"Ignorar la contradicción: no cambia nada.", p:0, fb:"Ignorar una contradicción relevante es un error de valoración."}]},
     {t:"dlg", who:"testigo", cam:"testigo", skip:() => !S.giro, txt:"Sí… puede que haya cruzado para llevar unas bolsas a la bodega. No vi el líquido en ese momento."},
-    {t:"dec", cat:"fund", cam:"juez", mark:"testigoOut", act:A_SALE, q:"¿Cómo resuelve la responsabilidad y los daños? (art. 35 Ley 7472)", ops:[
+    {t:"dec", reconInm:true, cat:"fund", cam:"juez", mark:"testigoOut", act:A_SALE, q:"¿Cómo resuelve la responsabilidad y los daños? (art. 35 Ley 7472)", ops:[
       {t:"Con lugar: se acreditó el daño y su relación con el servicio (líquido sin señalizar en el pasillo) y el comercio no demostró ser ajeno al daño. Se condena a pagar los gastos médicos y de terapia acreditados; se rechaza el lucro cesante por falta de prueba.", p:10, fb:"Correcto. Responsabilidad independiente de la culpa, causalidad acreditada, eximente no demostrada y solo daños probados (Ley 7472, art. 35; CPC 41.5)."},
       {t:"Sin lugar: no se probó que el comercio derramara el líquido.", p:0, fb:"El artículo 35 no exige demostrar culpa ni autoría del derrame; el comercio debía demostrar que fue ajeno al daño."},
       {t:"Con lugar por todo lo pedido, incluido el lucro cesante.", p:3, fb:"La responsabilidad procede, pero solo se indemnizan los daños acreditados; el lucro cesante no se probó."},
@@ -3921,6 +3971,8 @@ $("lexFloat").insertAdjacentHTML("afterbegin", lexHTML("", "neutral"));
 $("lexFloatBtn").addEventListener("click", ev => { ev.stopPropagation(); desbloquearVoz(); lexAyuda(); });
 $("btnVoz").addEventListener("click", () => { VOZ.on = !VOZ.on; $("btnVoz").setAttribute("aria-pressed", VOZ.on); if (!VOZ.on){ callar(); lexTalk(false); } });
 $("btnSub").addEventListener("click", () => { const on = $("juego").classList.toggle("sinSub"); $("btnSub").setAttribute("aria-pressed", !on); });
+$("btnConst").addEventListener("click", verConstancia);
+$("btnCerrarAcceso").addEventListener("click", () => { if (window.JUDIX_ACCESO) window.JUDIX_ACCESO.salir(); });
 $("btnSon").addEventListener("click", () => { audioInit(); setSonido(!SND.on); $("btnSon").setAttribute("aria-pressed", SND.on); });
 if (!VOZ.sup){ $("btnVoz").disabled = true; $("btnVoz").title = "Este navegador no ofrece voz sintetizada"; $("btnVoz").setAttribute("aria-pressed","false"); }
 $("formReg").addEventListener("submit", guardarRegistro);

@@ -1,7 +1,7 @@
 # JUDIX — instrucciones permanentes para Claude Code
 
 JUDIX es un videojuego docente de simulación judicial civil costarricense (Código Procesal Civil, Ley 9342).
-Autor: MSc. Wálther Obando Corrales. Todo el juego vive en `index.html` (raíz del repositorio; publicado en https://danielwoc.github.io/judix/). La versión anterior está archivada en `v1/` (HTML + CSS + JS en un solo archivo)
+Autor: MSc. Wálther Obando Corrales. Todo el juego vive en `index.html` (raíz del repositorio; publicado en https://danielwoc.github.io/judix/). **Versión vigente: 3.0 (28 de diciembre de 2026)**; la 2.0 está archivada en `v2/` (con `<base href="../">`) y la primera versión en `v1/` (HTML + CSS + JS en un solo archivo)
 y usa imágenes de `img/`. Los modelos 3D nuevos van en `models/`.
 
 ## Estructura de index.html
@@ -18,11 +18,17 @@ y usa imágenes de `img/`. Los modelos 3D nuevos van en `models/`.
 - **Voces:** `PERFIL` (síntesis del navegador). El género de la voz depende del perfil, nunca del nombre.
 
 ## Piloto del reconocimiento judicial inmersivo (Juicio 03)
-- Módulo aparte, sin tocar `index.html`: `reconocimiento/supermercado.html` + `reconocimiento/js/` (three 0.187 en módulos, postprocessing, n8ao; importmap a cdn.jsdelivr.net/npm con versión exacta). Página informativa en `piloto/`.
+- Módulo aparte (usado por `index.html` desde la versión 3.0): `reconocimiento/supermercado.html` + `reconocimiento/js/` (three 0.187 en módulos, postprocessing, n8ao; importmap a cdn.jsdelivr.net/npm con versión exacta). Página informativa en `piloto/`.
 - Escenario en `models/sitios/supermercado/` (≤ 40 MB por escenario, recursos CC0 registrados en `CREDITOS.md`); se regenera con `herramientas/sitios/` (`preparar.mjs`, `modelar.mjs`, `arbol.mjs`). No usar cajas ni figuras geométricas como sustituto de modelos.
 - La parte jurídica (apertura, observaciones, examen de la testigo en el sitio, incidencia y constancia PERCIBIDO / INFERIDO / ALEGADO) se programa solo según `piloto/guion-juridico-p03.md`, aprobado por el autor el 28/12/2026: textos en `reconocimiento/js/guion.js`, dinámica y calificación (11 puntos) en `reconocimiento/js/diligencia.js`. No extender a otros juicios hasta que el autor apruebe el piloto.
-- Integración en prueba: `piloto/juego.html` es una copia del juego generada con `node herramientas/piloto/copiar-juego.mjs` (no editarla a mano; regenerarla si cambia `index.html`). En el Juicio 03 abre `reconocimiento/supermercado.html?integrado=1`, que devuelve el resultado por `postMessage` (`tipo: "judix-reconocimiento"`). `index.html` no se toca hasta que el autor apruebe el piloto.
+- Integrado en JUDIX 3.0: en el Juicio 03 el paso `recon` con `inmersivo:true` llama a `reconInmersivo(e)`, que abre `reconocimiento/supermercado.html?integrado=1` en una capa; el módulo devuelve el resultado por `postMessage` (`tipo: "judix-reconocimiento"`) y `aplicarReconInm` lo suma a «prb» (11 puntos). `piloto/juego.html` solo redirige a la raíz.
 - Pruebas rápidas del módulo: `?rapido=1` acorta las pausas de las voces; `?perfil=juez|jueza`, `?calidad=alta|media|baja`, `?fps=1`.
+
+## Acceso con clave (desde la versión 3.0)
+- Todas las páginas (`index.html`, `v1/`, `v2/`, `piloto/`, `reconocimiento/supermercado.html`) cargan `acceso.js` en el `<head>` (`data-raiz` = ruta a la raíz). Muestra la puerta «Acceso privado» hasta que se ingrese una clave válida; el navegador la recuerda (`localStorage` «judix.acceso»). El botón «Cerrar acceso» del centro de carrera la olvida.
+- Son las MISMAS claves del sitio de LexAi (repositorio DanielWoc/lexai): misma sal, 20000 rondas y misma lista de huellas SHA-256. Las claves nunca se escriben en el proyecto. Si el autor cambia claves en LexAi, actualice también la lista de `acceso.js`.
+- Es disuasoria: GitHub Pages es estático y el repositorio es público; los archivos siguen siendo accesibles por su dirección directa.
+- Toda página nueva debe incluir `acceso.js`.
 
 ## Reglas que no se negocian
 1. No inventar artículos, jurisprudencia ni requisitos procesales. No cambiar el contenido jurídico de los casos sin que el autor lo pida.

@@ -1,7 +1,7 @@
 // JUDIX · Reconocimiento judicial inmersivo — piloto del Juicio 03 (Supermercados La Canasta, pasillo 7).
 // Flujo: carga → pantalla de inicio (calidad, sonido) → llegada en vehículo → saludo → apertura y decisiones →
 // recorrido libre con herramientas e intervenciones → constancia y calificación (guion aprobado: piloto/guion-juridico-p03.md).
-// Con ?integrado=1 se abre dentro de la copia del juego (piloto/juego.html) y le devuelve el resultado.
+// Con ?integrado=1 se abre dentro de JUDIX (Juicio 03) y le devuelve el resultado.
 import { THREE, M, crearRender, bucle, controles, JUGADOR, PROGRESO, CALIDADES, exposicion, registrarInteractivo, ES_MOVIL, soltarPuntero } from "./motor.js";
 import { construir, L, P, OBJ } from "./escena.js";
 import { animarPersonajes } from "./personajes.js";
